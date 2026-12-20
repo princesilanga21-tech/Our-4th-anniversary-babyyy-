@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 4th Monthsary ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f5eadb;
+  color: #54202b;
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 20px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  animation: fadeIn 1.8s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(42px, 12vw, 65px);
+  font-weight: normal;
+  color: #782d3c;
+}
+
+.subtitle {
+  font-family: 'Playfair Display', serif;
+  margin: 15px 0 30px;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+button {
+  background: #782d3c;
+  color: #fff4e8;
+  border: 1px solid #a76a65;
+  padding: 14px 27px;
+  border-radius: 30px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  margin-top: 25px;
+  transition: .4s;
+}
+
+button:hover {
+  background: #54202b;
+  transform: translateY(-3px);
+}
+
+/* ENVELOPE */
+
+.envelope {
+  width: 260px;
+  height: 165px;
+  background: #782d3c;
+  position: relative;
+  margin: 35px auto;
+  border-radius: 5px;
+  box-shadow: 0 15px 35px #54202b35;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 130px solid transparent;
+  border-right: 130px solid transparent;
+  border-top: 100px solid #a34e58;
+  transform-origin: top;
+  transition: transform 2.5s ease;
+  z-index: 3;
+}
+
+.envelope.open:before {
+  transform: rotateX(180deg);
+}
+
+.envelope:after {
+  content: "♡";
+  position: absolute;
+  color: #f5dfc9;
+  font-size: 38px;
+  top: 65px;
+  left: 112px;
+  z-index: 2;
+}
+
+/* LETTER */
+
+.letter {
+  background: #fff9ed;
+  border: 1px solid #c7a58a;
+  box-shadow: 0 12px 35px #54202b20;
+  padding: 30px 23px;
+  max-width: 560px;
+  width: 100%;
+  text-align: left;
+  line-height: 2;
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.letter-title {
+  text-align: center;
+  margin-bottom: 22px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+}
+
+/* PHOTO SLIDESHOW */
+
+.photo-frame {
+  background: #fff9ed;
+  padding: 12px;
+  border: 1px solid #c7a58a;
+  box-shadow: 0 12px 30px #54202b30;
+  width: 100%;
+  max-width: 330px;
+  margin: 20px auto 5px;
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  animation: photoFade .7s ease;
+}
+
+@keyframes photoFade {
+  from {
+    opacity: 0;
+    transform: scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.photo-number {
+  margin-top: 18px;
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.photo-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.photo-buttons button {
+  padding: 13px 18px;
+  font-size: 11px;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #a64d5b;
+  opacity: .5;
+  pointer-events: none;
+  animation: floatUp 9s linear infinite;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* MUSIC BUTTON */
+
+.music-control {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 10;
+  background: #782d3c;
+  color: white;
+  border-radius: 50px;
+  padding: 12px 17px;
+  font-size: 12px;
+  box-shadow: 0 4px 15px #54202b35;
+}
+
+@media(max-width: 400px) {
+  .letter {
+    padding: 22px 17px;
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="tiktokio.com1797779474_6hrxdxBaR7reJQH70EVS.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-control" id="musicButton"
+onclick="toggleMusic()" style="display:none">
+♫ Music: ON
+</button>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+
+  <p class="subtitle">A LITTLE SOMETHING FOR YOU</p>
+
+  <h1>Happy 4th Monthsary</h1>
+
+  <p class="subtitle">A LETTER FROM MY HEART ♡</p>
+
+  <div class="envelope" id="envelope"></div>
+
+  <button onclick="openLetter()">OPEN MY LETTER ♡</button>
+
+</section>
+
+<!-- PAGE 2: LETTER -->
+<section class="page" id="page2">
+
+  <div class="letter">
+
+    <div class="letter-title">My Dearest ♡</div>
+
+happii 4th monthsary babyyyy
+
+i still can't believe that we've made it this far, baby. four months may seem short to others, but every moment with you means so much to me. i may not always know the perfect words to express how i feel, but i hope you never doubt how much you mean to me. i want to keep choosing you, understanding you, and growing with you, even on the days when things aren't perfect. i don't need everything to be perfect; i just want us to keep trying, learning, and making beautiful memories together. thank you for being part of my life, baby. here's to more months and countless little moments with you. i love you always. ♡
+
+another month with u baby, yeyyy!!
+i just wanted to take min and remind u how much i love you and how special you are to me baby, and also, i wanted to tell how thankful i am to god to give me such an amazing, caring, loving and understanding bf which is you babe hehe, because of you my life became so much brighter, thank you for always being there for me babe at kahit minsan ing a-away ko ikaw ng walang dahilan, i hope hindi ikaw magsawa sa'kin habang tumatagal, sana baby matupad natin yong mga goals natin in the future 'no?at sana madami pa us magawang memories together and i hope god will protect our relationship. palagi mong tatandaan na i'll always be here for u baby ha? i'll always got your back :) and also, having you by my side is something i'll never take for granted baby, i love you more than i could ever put into words.
+
+  </div>
+
+  <button onclick="showPage(3)">OUR MEMORIES ♡</button>
+
+</section>
+
+<!-- PAGE 3: ONE PHOTO AT A TIME -->
+<section class="page" id="page3">
+
+  <h1>Our Memories</h1>
+
+  <p class="subtitle">Little moments, precious memories ♡</p>
+
+  <div class="photo-frame">
+    <img id="memoryPhoto"
+    src="images/1794316898199.jpg"
+    alt="Our memory">
+  </div>
+
+  <p class="photo-number" id="photoNumber">PHOTO 1 OF 5</p>
+
+  <div class="photo-buttons">
+    <button onclick="previousPhoto()">← PREVIOUS</button>
+    <button onclick="nextPhoto()">NEXT PHOTO →</button>
+  </div>
+
+  <button id="lastButton" onclick="showPage(4)">
+    ONE LAST THING ♡
+  </button>
+
+</section>
+
+<!-- PAGE 4: FINAL MESSAGE -->
+<section class="page" id="page4">
+
+  <p class="subtitle">AND ALWAYS REMEMBER...</p>
+
+  <h1>Happy 4th Monthsary, baby!</h1>
+
+  <p style="margin-top:20px; line-height:2">
+    More memories, more moments,<br>
+    and more months together. ♡
+  </p>
+
+</section>
+
+<script>
+
+const music = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicButton");
+
+/* PAGE NAVIGATION */
+
+function showPage(number) {
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById("page" + number).classList.add("active");
+
+  window.scrollTo(0, 0);
+}
+
+/* OPEN LETTER */
+
+function openLetter() {
+
+  document.getElementById("envelope").classList.add("open");
+
+  musicButton.style.display = "block";
+
+  music.play().then(() => {
+    musicButton.textContent = "♫ Music: ON";
+  }).catch(() => {
+    musicButton.textContent = "♫ Play Music";
+  });
+
+  setTimeout(() => {
+    showPage(2);
+  }, 1800);
+
+}
+
+/* MUSIC CONTROL */
+
+function toggleMusic() {
+
+  if (music.paused) {
+
+    music.play().then(() => {
+      musicButton.textContent = "♫ Music: ON";
+    }).catch(() => {});
+
+  } else {
+
+    music.pause();
+    musicButton.textContent = "♫ Music: OFF";
+
+  }
+
+}
+
+/* FIVE PHOTOS */
+
+const photos = [
+  "images/1794316898199.jpg",
+  "images/1796565244697.jpg",
+  "images/tiktokio.com1797156791_9Z7RU2dHkVHAtxsoMJly.jpg",
+  "images/tiktokio.com1797156812_4dnjTyYAxqTZLOkYG8ZI.jpg",
+  "images/photo5.jpg"
+];
+
+let currentPhoto = 0;
+
+function updatePhoto() {
+
+  const photo = document.getElementById("memoryPhoto");
+  const number = document.getElementById("photoNumber");
+  const lastButton = document.getElementById("lastButton");
+
+  photo.style.animation = "none";
+  void photo.offsetWidth;
+
+  photo.src = photos[currentPhoto];
+
+  photo.style.animation = "photoFade .7s ease";
+
+  number.textContent =
+    "PHOTO " + (currentPhoto + 1) + " OF " + photos.length;
+
+  lastButton.style.display =
+    currentPhoto === photos.length - 1 ? "block" : "none";
+
+}
+
+function nextPhoto() {
+
+  if (currentPhoto < photos.length - 1) {
+    currentPhoto++;
+    updatePhoto();
+  }
+
+}
+
+function previousPhoto() {
+
+  if (currentPhoto > 0) {
+    currentPhoto--;
+    updatePhoto();
+  }
+
+}
+
+/* FLOATING HEARTS */
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.textContent = "♥";
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  heart.style.fontSize =
+    (12 + Math.random() * 15) + "px";
+
+  heart.style.animationDuration =
+    (7 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 12000);
+
+}
+
+setInterval(createHeart, 1200);
+
+</script>
+
+</body>
+</html>
